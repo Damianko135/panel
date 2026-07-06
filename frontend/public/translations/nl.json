@@ -97,6 +97,7 @@
         "save": "Opslaan",
         "saveAndStay": "Opslaan & Blijven",
         "edit": "Bewerken",
+        "duplicate": "Duplicate",
         "delete": "Verwijderen",
         "remove": "Verwijderen",
         "enable": "Inschakelen",
@@ -147,6 +148,14 @@
       "input": {
         "search": "Zoeken..."
       },
+      "modal": {
+        "duplicate": {
+          "title": "Duplicate {resource}"
+        }
+      },
+      "toast": {
+        "duplicated": "{resource} duplicated."
+      },
       "tooltip": {
         "resetToDefault": "Herstellen naar standaard",
         "edit": "Bewerken",
@@ -157,6 +166,7 @@
       },
       "form": {
         "name": "Naam",
+        "newName": "New Name",
         "description": "Beschrijving",
         "author": "Author",
         "type": "Type",
@@ -426,7 +436,8 @@
       "container": {
         "alert": {
           "impersonating": "U bootst momenteel een gebruiker na. Houd er rekening mee dat uw acties gevolgen kunnen hebben voor het account van de nagebootste gebruiker. Klik op de knop \"Stop met nabootsen\" linksonder om de nagebootsmodus te verlaten."
-        }
+        },
+        "connectedTo": "Connected to {name}"
       },
       "sidebar": {
         "button": {
@@ -506,7 +517,10 @@
       "scheduleDynamicInput": {
         "none": "Geen",
         "variable": "Variabele",
-        "enterVariable": "Voer de naam in van de variabele die geëvalueerd moet worden."
+        "enterVariable": "Voer de naam in van de variabele die geëvalueerd moet worden.",
+        "useVariable": "Use a variable instead of plain text",
+        "usePlainText": "Use plain text instead of a variable",
+        "optionalPlaceholder": "None (optional)"
       },
       "serverWebsocket": {
         "error": {
@@ -1732,6 +1746,9 @@
                   "delete": {
                     "title": "Confirm Announcement Deletion",
                     "content": "Are you sure you want to delete **{title}**?"
+                  },
+                  "duplicate": {
+                    "content": "Are you sure you want to duplicate **{title}**?"
                   }
                 },
                 "form": {
@@ -1871,6 +1888,25 @@
         "users": {
           "title": "Users",
           "resourceName": "User",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-user-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "User Found",
+                "username": "Username",
+                "email": "Email",
+                "role": "Role",
+                "viewUser": "View User"
+              },
+              "notFound": "No user found with that external ID."
+            }
+          },
           "tooltip": {
             "admin": "Admin",
             "twoFactorEnabled": "2FA Enabled",
@@ -2277,6 +2313,7 @@
                         "none": "None (scrap all allocations, server will not be automatically assigned new allocations on the destination node)",
                         "randomPrimary": "Randomize primary allocation (removes additional allocations)",
                         "randomAll": "Randomize all allocations (recommended to avoid incompatibility issues with destination node)",
+                        "preservePorts": "Preserve port numbers (reuses the same port numbers on the destination node where available, falls back to random allocations otherwise)",
                         "eggConfigDeployment": "Assign allocations based on Egg deployment configuration (only works if the Egg has a deployment configuration and the destination node has compatible allocations)",
                         "eggConfigSelfAssignRange": "Self-assign new allocations based on Egg port range (only works if the Egg has a port range and the destination node has compatible allocations)"
                       }
@@ -2325,6 +2362,25 @@
         "servers": {
           "title": "Servers",
           "resourceName": "Server",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-server-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "Server Found",
+                "name": "Name",
+                "owner": "Owner",
+                "node": "Node",
+                "viewServer": "View Server"
+              },
+              "notFound": "No server found with that external ID."
+            }
+          },
           "tabs": {
             "general": {
               "page": {
@@ -2372,6 +2428,7 @@
                   "timezonePlaceholder": "Europe/Amsterdam",
                   "startupCommandPlaceholder": "npm start",
                   "startupCommandCustom": "Custom",
+                  "predefinedStartupCommands": "Predefined Startup Commands",
                   "startOnCompletion": "Start on Completion",
                   "startOnCompletionDescription": "Start server after installation completes.",
                   "skipInstaller": "Skip Installer",
@@ -2558,6 +2615,7 @@
                     "description": "You are about to delete **{name}**. Are you sure?",
                     "form": {
                       "force": "Do you want to forcefully delete this server?",
+                      "forceWarning": "Force deletion skips the normal shutdown sequence. The server files on the node may not be fully cleaned up, leaving orphaned data behind.",
                       "deleteBackups": "Do you want to delete backups of this server?",
                       "confirmServerName": "Confirm Server Name",
                       "confirmServerNamePlaceholder": "Server Name"
@@ -2776,7 +2834,8 @@
                 "form": {
                   "order": "Order",
                   "eggs": "Eggs",
-                  "eggsPlaceholder": "Select Eggs"
+                  "eggsPlaceholder": "Select Eggs",
+                  "eggsEmpty": "No eggs are configured. Create a nest and egg before creating an egg configuration."
                 },
                 "enum": {
                   "deploymentType": {
@@ -3445,6 +3504,10 @@
               "modified": "Gewijzigd"
             }
           },
+          "diskUsage": {
+            "title": "Disk Usage",
+            "details": "{used} of {total} used ({percentage}%)"
+          },
           "button": {
             "new": "Nieuw",
             "connect": "Connect",
@@ -3807,9 +3870,14 @@
             }
           },
           "button": {
+            "runNow": "Run Now",
+            "runNowWithConditions": "Run now (check conditions first)",
+            "runNowIgnoreConditions": "Run now (ignore conditions)",
             "addTrigger": "Trigger toevoegen",
             "addCondition": "Conditie toevoegen",
             "addStep": "Stap toevoegen",
+            "addElseIf": "Add Else If",
+            "addElse": "Add Else",
             "createFirstStep": "Eerste stap aanmaken",
             "addOutput": "Uitvoer toevoegen",
             "addFile": "Bestand toevoegen",
@@ -3819,6 +3887,7 @@
             "imported": "Planning geïmporteerd.",
             "created": "Planning aangemaakt.",
             "updated": "Planning bijgewerkt.",
+            "duplicated": "Schedule duplicated.",
             "deleted": "Planning verwijderd.",
             "triggered": "Planning geactiveerd.",
             "exported": "Planning geëxporteerd.",
@@ -3826,6 +3895,7 @@
             "step": {
               "created": "Planningsstap aangemaakt.",
               "updated": "Planningsstap bijgewerkt.",
+              "duplicated": "Schedule step duplicated.",
               "deleted": "Planningsstap verwijderd."
             }
           },
@@ -3835,11 +3905,20 @@
               "and": "EN (Alle moeten waar zijn)",
               "or": "OF (Minstens één moet waar zijn)",
               "not": "NIET (Mag niet waar zijn)",
+              "serverState": "Server State",
+              "uptime": "Uptime",
+              "resourceUsage": "Resource Usage",
+              "fileExists": "File Exists",
               "variableExists": "Variabele bestaat",
               "variableContains": "Variabele bevat",
               "variableEquals": "Variabele is gelijk aan",
               "variableStartsWith": "Variabele begint met",
               "variableEndsWith": "Variabele eindigt met"
+            },
+            "scheduleResourceMetric": {
+              "cpu": "CPU Usage",
+              "memory": "Memory Usage",
+              "disk": "Disk Usage"
             },
             "scheduleComparator": {
               "smallerThan": "Kleiner dan",
@@ -3856,6 +3935,9 @@
             "updateSchedule": {
               "title": "Planning bijwerken"
             },
+            "duplicateSchedule": {
+              "title": "Duplicate Schedule"
+            },
             "deleteSchedule": {
               "title": "Verwijderen van planning bevestigen",
               "content": "Weet u zeker dat u {name} wilt verwijderen van deze server?"
@@ -3869,11 +3951,18 @@
             "deleteStep": {
               "title": "Verwijderen van planningsstap bevestigen",
               "content": "Weet u zeker dat u deze planningsstap wilt verwijderen?"
+            },
+            "unsavedChanges": {
+              "title": "Unsaved Changes",
+              "content": "You have unsaved changes to your schedule conditions. Are you sure you want to leave this page? If you leave, your changes will be lost."
             }
           },
           "view": {
             "badge": {
               "running": "Actief"
+            },
+            "tooltip": {
+              "cannotRun": "Cannot run a disabled schedule"
             },
             "tabs": {
               "actions": "Acties",
@@ -3910,6 +3999,7 @@
             "contains": "Bevat",
             "startsWith": "Begint met",
             "endsWith": "Eindigt met",
+            "metric": "Metric",
             "allMustBeTrue": "Alle condities moeten waar zijn:",
             "anyMustBeTrue": "Minstens één conditie moet waar zijn:",
             "mustNotBeTrue": "Conditie mag niet waar zijn:"
@@ -3923,8 +4013,23 @@
             "cron": {
               "title": "Cron",
               "form": {
-                "cronSchedule": "Cron-planning"
+                "cronSchedule": "Cron-planning",
+                "frequency": "Runs",
+                "intervalMinutes": "Every (minutes)",
+                "intervalHours": "Every (hours)",
+                "time": "At",
+                "weekday": "On",
+                "dayOfMonth": "On day",
+                "advanced": "Edit as cron expression"
               },
+              "frequency": {
+                "everyMinutes": "Every few minutes",
+                "everyHours": "Every few hours",
+                "daily": "Daily",
+                "weekly": "Weekly",
+                "monthly": "Monthly"
+              },
+              "timezoneHint": "Times use the server timezone ({timezone}).",
               "card": {
                 "content": "Op cron-interval {schedule}, volgende uitvoering is {timestamp} - laatste uitvoering was {lastTimestamp}."
               },
@@ -3951,6 +4056,25 @@
                 "content": "Wanneer back-up status `{status}` bereikt."
               }
             },
+            "scheduleCompletion": {
+              "title": "Schedule Completion",
+              "form": {
+                "schedule": "Schedule",
+                "completionStatus": "Completion Status"
+              },
+              "card": {
+                "content": "When Schedule `{schedule}` completes with Status `{status}`."
+              }
+            },
+            "resourceUsage": {
+              "title": "Resource Usage",
+              "form": {
+                "forSeconds": "For (seconds)"
+              },
+              "card": {
+                "content": "When {metric} is {comparator} `{value}`."
+              }
+            },
             "consoleLine": {
               "title": "Consoleregel",
               "card": {
@@ -3975,8 +4099,19 @@
               "title": "Geen stappen geconfigureerd",
               "description": "Deze planning heeft nog geen stappen. Voeg acties toe om aan de slag te gaan."
             },
+            "warning": {
+              "unclosedIf": "An \"If\" block is missing its \"End If\". All remaining steps run as part of the block.",
+              "orphanBranch": "There is an \"Else\", \"Else If\" or \"End If\" step without a matching \"If\" before it."
+            },
+            "groups": {
+              "server": "Server",
+              "files": "Files & Backups",
+              "startup": "Startup Settings",
+              "advanced": "Advanced Logic"
+            },
             "sleep": {
               "title": "Wachten",
+              "description": "Wait for a set amount of time before continuing with the next action.",
               "form": {
                 "duration": "Duur (milliseconden)"
               },
@@ -3986,12 +4121,62 @@
             },
             "ensure": {
               "title": "Verzekeren",
+              "description": "Stop the schedule here unless a condition is true.",
               "renderer": {
                 "compact": "Verzeker dat een conditie overeenkomt"
               }
             },
+            "if": {
+              "title": "If",
+              "description": "Run the following steps only when a condition is true, until Else/End If. A matching End If is added automatically.",
+              "renderer": {
+                "compact": "If a condition matches"
+              }
+            },
+            "elseIf": {
+              "title": "Else If",
+              "description": "Run the following steps when no earlier branch ran and a condition is true.",
+              "renderer": {
+                "compact": "Else if a condition matches"
+              }
+            },
+            "else": {
+              "title": "Else",
+              "description": "Run the following steps when no earlier branch of the If block ran.",
+              "renderer": {
+                "compact": "Otherwise"
+              }
+            },
+            "endIf": {
+              "title": "End If",
+              "description": "Close the current If block.",
+              "renderer": {
+                "compact": "End of the If block"
+              }
+            },
+            "exit": {
+              "title": "Exit",
+              "description": "Stop the schedule here, marking the run as successful or failed.",
+              "form": {
+                "successful": "Mark run as successful"
+              },
+              "renderer": {
+                "compact": "Exit the schedule ({successful})"
+              }
+            },
+            "waitForState": {
+              "title": "Wait for Server State",
+              "description": "Wait until the server reaches a power state.",
+              "form": {
+                "timeout": "Timeout (milliseconds)"
+              },
+              "renderer": {
+                "compact": "Wait {timeout} for server to be {state}"
+              }
+            },
             "format": {
               "title": "Opmaken",
+              "description": "Build a text value from variables and store it in a variable.",
               "form": {
                 "formatString": "Opmaaktekenreeks",
                 "formatStringDescription": "De opmaakreeks. Variabelen kunnen worden opgenomen door ze in {wrapper} te plaatsen."
@@ -4002,6 +4187,7 @@
             },
             "matchRegex": {
               "title": "Regex vergelijken",
+              "description": "Extract parts of a text value using a regular expression.",
               "form": {
                 "input": "Invoer",
                 "regex": "Regex",
@@ -4014,6 +4200,7 @@
             },
             "waitForConsoleLine": {
               "title": "Wachten op consoleregel",
+              "description": "Wait until the server console outputs a matching line.",
               "form": {
                 "timeout": "Time-out (milliseconden)"
               },
@@ -4028,6 +4215,7 @@
             },
             "sendCommand": {
               "title": "Opdracht verzenden",
+              "description": "Send a command to the server console.",
               "renderer": {
                 "compact": "Voer {command} uit",
                 "detail": {
@@ -4037,6 +4225,7 @@
             },
             "sendPower": {
               "title": "Stroomsignaal verzenden",
+              "description": "Start, restart, stop or kill the server.",
               "renderer": {
                 "compact": "Voer {action} uit",
                 "detail": {
@@ -4046,19 +4235,23 @@
             },
             "createBackup": {
               "title": "Back-up aanmaken",
+              "description": "Create a backup of the server files.",
               "form": {
                 "backupName": "Back-upnaam"
               },
               "renderer": {
                 "compact": "Maak {name} aan",
+                "compactAuto": "Create a backup with an auto-generated name",
                 "detail": {
                   "backupName": "Back-upnaam: {name}",
+                  "backupNameAuto": "Backup Name: Auto-generated",
                   "ignoredFiles": "Genegeerde bestanden: {files}"
                 }
               }
             },
             "createDirectory": {
               "title": "Map aanmaken",
+              "description": "Create a new folder in the server files.",
               "renderer": {
                 "compact": "Maak {name} aan in {root}",
                 "detail": {
@@ -4069,6 +4262,7 @@
             },
             "writeFile": {
               "title": "Bestand schrijven",
+              "description": "Write or append text to a file.",
               "form": {
                 "content": "Inhoud",
                 "appendToFile": "Toevoegen aan bestand"
@@ -4083,6 +4277,7 @@
             },
             "copyFile": {
               "title": "Bestand kopiëren",
+              "description": "Copy a file to a new location.",
               "form": {
                 "sourceFile": "Bronbestand"
               },
@@ -4096,6 +4291,7 @@
             },
             "deleteFiles": {
               "title": "Bestanden verwijderen",
+              "description": "Delete files or folders.",
               "form": {
                 "filesToDelete": "Te verwijderen bestanden"
               },
@@ -4109,6 +4305,7 @@
             },
             "renameFiles": {
               "title": "Bestanden hernoemen",
+              "description": "Rename or move files.",
               "form": {
                 "files": "Bestanden",
                 "from": "van",
@@ -4124,6 +4321,7 @@
             },
             "compressFiles": {
               "title": "Bestanden comprimeren",
+              "description": "Compress files into an archive.",
               "form": {
                 "filesToCompress": "Te comprimeren bestanden"
               },
@@ -4139,6 +4337,7 @@
             },
             "decompressFile": {
               "title": "Bestand decomprimeren",
+              "description": "Extract an archive into a folder.",
               "form": {
                 "file": "Bestand"
               },
@@ -4152,6 +4351,7 @@
             },
             "updateStartupVariable": {
               "title": "Opstartvariabele bijwerken",
+              "description": "Change the value of a startup variable.",
               "renderer": {
                 "compact": "Stel {variable} in op {value}",
                 "detail": {
@@ -4162,6 +4362,7 @@
             },
             "updateStartupCommand": {
               "title": "Opstartcommando bijwerken",
+              "description": "Change the command used to start the server.",
               "renderer": {
                 "compact": "Stel in op {command}",
                 "detail": {
@@ -4171,6 +4372,7 @@
             },
             "updateStartupDockerImage": {
               "title": "Docker-image bijwerken",
+              "description": "Change the Docker image the server runs in.",
               "renderer": {
                 "compact": "Stel in op {image}",
                 "detail": {
@@ -4313,7 +4515,8 @@
               "content": "You have unsaved changes to your startup variables. Are you sure you want to leave this page? If you leave, your changes will be lost."
             }
           },
-          "noVariables": "Geen opstartvarabelen gevonden voor deze server."
+          "noVariables": "Geen opstartvarabelen gevonden voor deze server.",
+          "predefinedStartupCommands": "Predefined Startup Commands"
         },
         "mounts": {
           "title": "Koppelingen",

@@ -97,6 +97,7 @@
         "save": "Lưu",
         "saveAndStay": "Lưu &Ở lại",
         "edit": "Chỉnh sửa",
+        "duplicate": "Duplicate",
         "delete": "Xóa",
         "remove": "Gỡ bỏ",
         "enable": "Kích hoạt",
@@ -147,6 +148,14 @@
       "input": {
         "search": "Tìm kiếm..."
       },
+      "modal": {
+        "duplicate": {
+          "title": "Duplicate {resource}"
+        }
+      },
+      "toast": {
+        "duplicated": "{resource} duplicated."
+      },
       "tooltip": {
         "resetToDefault": "Đặt lại về mặc định",
         "edit": "Chỉnh sửa",
@@ -157,6 +166,7 @@
       },
       "form": {
         "name": "Tên",
+        "newName": "New Name",
         "description": "Mô tả",
         "author": "Tác giả",
         "type": "Loại",
@@ -253,6 +263,7 @@
           "size": "Kích thước",
           "lastUsed": "Lần Sử Dụng Cuối",
           "created": "Đã Tạo",
+          "updated": "Updated",
           "actor": "Người Thực Hiện",
           "event": "Sự Kiện",
           "ip": "IP",
@@ -339,6 +350,12 @@
           "stopped": "Đã dừng",
           "restarted": "Đã khởi động lại",
           "killed": "Đã buộc dừng"
+        },
+        "compressionLevel": {
+          "bestSpeed": "Best Speed",
+          "goodSpeed": "Good Speed",
+          "goodCompression": "Good Compression",
+          "bestCompression": "Best Compression"
         }
       },
       "unit": {
@@ -419,7 +436,8 @@
       "container": {
         "alert": {
           "impersonating": "Bạn hiện đang mạo danh một người dùng. Xin lưu ý rằng hành động của bạn có thể ảnh hưởng đến tài khoản của người dùng mà bạn đang mạo danh. Để thoát khỏi chế độ mạo danh, hãy nhấp vào nút \"Dừng mạo danh\" ở góc dưới bên trái.."
-        }
+        },
+        "connectedTo": "Connected to {name}"
       },
       "sidebar": {
         "button": {
@@ -499,7 +517,10 @@
       "scheduleDynamicInput": {
         "none": "Không có",
         "variable": "Biến",
-        "enterVariable": "Vui lòng nhập tên biến để đánh giá."
+        "enterVariable": "Vui lòng nhập tên biến để đánh giá.",
+        "useVariable": "Use a variable instead of plain text",
+        "usePlainText": "Use plain text instead of a variable",
+        "optionalPlaceholder": "None (optional)"
       },
       "serverWebsocket": {
         "error": {
@@ -536,6 +557,7 @@
               },
               "copying": {
                 "completed": "Đã sao chép `{path}` tới `{destination}` trong {time}.",
+                "completedMany": "Copied `{path}` to `{destination}` ({files}) in {time}.",
                 "failed": "Sao chép thất bại `{path}` tới `{destination}`:\n{error}"
               },
               "copyingMany": {
@@ -1724,6 +1746,9 @@
                   "delete": {
                     "title": "Xác Nhận Xóa Thông Báo",
                     "content": "Bạn có chắc muốn xóa **{title}** không?"
+                  },
+                  "duplicate": {
+                    "content": "Are you sure you want to duplicate **{title}**?"
                   }
                 },
                 "form": {
@@ -1863,6 +1888,25 @@
         "users": {
           "title": "Người Dùng",
           "resourceName": "Người Dùng",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-user-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "User Found",
+                "username": "Username",
+                "email": "Email",
+                "role": "Role",
+                "viewUser": "View User"
+              },
+              "notFound": "No user found with that external ID."
+            }
+          },
           "tooltip": {
             "admin": "Quản Trị Viên",
             "twoFactorEnabled": "2FA Đã Bật",
@@ -2052,10 +2096,12 @@
                   "apiPort": "Cổng API"
                 },
                 "button": {
-                  "save": "Lưu Cấu Hình"
+                  "save": "Lưu Cấu Hình",
+                  "reveal": "Reveal Configuration"
                 },
                 "alert": {
-                  "couldNotReach": "Không thể kết nối với node: {error}"
+                  "couldNotReach": "Không thể kết nối với node: {error}",
+                  "tokenWarning": "The configuration below contains the node token. Reveal it only when needed."
                 },
                 "toast": {
                   "applied": "Cấu hình đã được áp dụng thành công.",
@@ -2267,6 +2313,7 @@
                         "none": "Không (bỏ tất cả phân bổ, máy chủ sẽ không được tự động gán phân bổ mới trên node đích)",
                         "randomPrimary": "Ngẫu nhiên phân bổ chính (xóa phân bổ bổ sung)",
                         "randomAll": "Ngẫu nhiên tất cả phân bổ (khuyến nghị để tránh vấn đề tương thích với node đích)",
+                        "preservePorts": "Preserve port numbers (reuses the same port numbers on the destination node where available, falls back to random allocations otherwise)",
                         "eggConfigDeployment": "Gán phân bổ dựa trên cấu hình triển khai Egg (chỉ hoạt động nếu Egg có cấu hình triển khai và node đích có phân bổ tương thích)",
                         "eggConfigSelfAssignRange": "Tự gán phân bổ mới dựa trên phạm vi cổng Egg (chỉ hoạt động nếu Egg có phạm vi cổng và node đích có phân bổ tương thích)"
                       }
@@ -2315,6 +2362,25 @@
         "servers": {
           "title": "Máy Chủ",
           "resourceName": "Máy Chủ",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-server-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "Server Found",
+                "name": "Name",
+                "owner": "Owner",
+                "node": "Node",
+                "viewServer": "View Server"
+              },
+              "notFound": "No server found with that external ID."
+            }
+          },
           "tabs": {
             "general": {
               "page": {
@@ -2362,6 +2428,7 @@
                   "timezonePlaceholder": "Europe/Amsterdam",
                   "startupCommandPlaceholder": "npm start",
                   "startupCommandCustom": "Tùy Chỉnh",
+                  "predefinedStartupCommands": "Predefined Startup Commands",
                   "startOnCompletion": "Khởi Động Khi Hoàn Tất",
                   "startOnCompletionDescription": "Khởi động máy chủ sau khi cài đặt hoàn tất.",
                   "skipInstaller": "Bỏ Qua Cài Đặt",
@@ -2548,6 +2615,7 @@
                     "description": "Bạn sắp xóa **{name}**. Bạn có chắc không?",
                     "form": {
                       "force": "Bạn có muốn xóa cưỡng bức máy chủ này?",
+                      "forceWarning": "Force deletion skips the normal shutdown sequence. The server files on the node may not be fully cleaned up, leaving orphaned data behind.",
                       "deleteBackups": "Bạn có muốn xóa sao lưu của máy chủ này?",
                       "confirmServerName": "Xác Nhận Tên Máy Chủ",
                       "confirmServerNamePlaceholder": "Tên Máy Chủ"
@@ -2766,7 +2834,8 @@
                 "form": {
                   "order": "Thứ Tự",
                   "eggs": "Eggs",
-                  "eggsPlaceholder": "Chọn Egg"
+                  "eggsPlaceholder": "Chọn Egg",
+                  "eggsEmpty": "No eggs are configured. Create a nest and egg before creating an egg configuration."
                 },
                 "enum": {
                   "deploymentType": {
@@ -2884,6 +2953,9 @@
                     "title": "Cài Đặt Egg Kho Lưu Trữ",
                     "button": "Cài đặt {eggs}"
                   }
+                },
+                "drawer": {
+                  "noReadme": "This egg does not have a README."
                 }
               }
             }
@@ -3091,6 +3163,7 @@
                   "title": "Cài Đặt S3",
                   "form": {
                     "partSize": "Kích Thước Phần",
+                    "compressionType": "Compression Type",
                     "pathStyle": "Sử dụng URL kiểu đường dẫn"
                   }
                 },
@@ -3430,6 +3503,10 @@
             "columns": {
               "modified": "Đã Sửa Đổi"
             }
+          },
+          "diskUsage": {
+            "title": "Disk Usage",
+            "details": "{used} of {total} used ({percentage}%)"
           },
           "button": {
             "new": "Mới",
@@ -3793,9 +3870,14 @@
             }
           },
           "button": {
+            "runNow": "Run Now",
+            "runNowWithConditions": "Run now (check conditions first)",
+            "runNowIgnoreConditions": "Run now (ignore conditions)",
             "addTrigger": "Thêm Trình Kích Hoạt",
             "addCondition": "Thêm Điều Kiện",
             "addStep": "Thêm Bước",
+            "addElseIf": "Add Else If",
+            "addElse": "Add Else",
             "createFirstStep": "Tạo Bước Đầu Tiên",
             "addOutput": "Thêm Đầu Ra",
             "addFile": "Thêm Tệp",
@@ -3805,6 +3887,7 @@
             "imported": "Lịch trình đã được nhập.",
             "created": "Lịch trình đã được tạo.",
             "updated": "Lịch trình đã được cập nhật.",
+            "duplicated": "Schedule duplicated.",
             "deleted": "Lịch trình đã được xóa.",
             "triggered": "Lịch trình đã được kích hoạt.",
             "exported": "Lịch trình đã được xuất.",
@@ -3812,6 +3895,7 @@
             "step": {
               "created": "Bước lịch trình đã được tạo.",
               "updated": "Bước lịch trình đã được cập nhật.",
+              "duplicated": "Schedule step duplicated.",
               "deleted": "Bước lịch trình đã được xóa."
             }
           },
@@ -3821,11 +3905,20 @@
               "and": "AND (Tất cả phải đúng)",
               "or": "OR (Bất kỳ cái nào phải đúng)",
               "not": "NOT (Phải không đúng)",
+              "serverState": "Server State",
+              "uptime": "Uptime",
+              "resourceUsage": "Resource Usage",
+              "fileExists": "File Exists",
               "variableExists": "Biến Tồn Tại",
               "variableContains": "Biến Chứa",
               "variableEquals": "Biến Bằng",
               "variableStartsWith": "Biến Bắt Đầu Với",
               "variableEndsWith": "Biến Kết Thúc Với"
+            },
+            "scheduleResourceMetric": {
+              "cpu": "CPU Usage",
+              "memory": "Memory Usage",
+              "disk": "Disk Usage"
             },
             "scheduleComparator": {
               "smallerThan": "Nhỏ hơn",
@@ -3842,6 +3935,9 @@
             "updateSchedule": {
               "title": "Cập Nhật Lịch Trình"
             },
+            "duplicateSchedule": {
+              "title": "Duplicate Schedule"
+            },
             "deleteSchedule": {
               "title": "Xác Nhận Xóa Lịch Trình",
               "content": "Bạn có chắc muốn xóa {name} khỏi máy chủ này không?"
@@ -3855,11 +3951,18 @@
             "deleteStep": {
               "title": "Xác Nhận Xóa Bước Lịch Trình",
               "content": "Bạn có chắc muốn xóa bước lịch trình này không?"
+            },
+            "unsavedChanges": {
+              "title": "Unsaved Changes",
+              "content": "You have unsaved changes to your schedule conditions. Are you sure you want to leave this page? If you leave, your changes will be lost."
             }
           },
           "view": {
             "badge": {
               "running": "Đang Chạy"
+            },
+            "tooltip": {
+              "cannotRun": "Cannot run a disabled schedule"
             },
             "tabs": {
               "actions": "Hành Động",
@@ -3896,6 +3999,7 @@
             "contains": "Chứa",
             "startsWith": "Bắt Đầu Với",
             "endsWith": "Kết Thúc Với",
+            "metric": "Metric",
             "allMustBeTrue": "Tất cả điều kiện phải đúng:",
             "anyMustBeTrue": "Bất kỳ điều kiện nào phải đúng:",
             "mustNotBeTrue": "Điều kiện phải không đúng:"
@@ -3909,8 +4013,23 @@
             "cron": {
               "title": "Cron",
               "form": {
-                "cronSchedule": "Lịch Trình Cron"
+                "cronSchedule": "Lịch Trình Cron",
+                "frequency": "Runs",
+                "intervalMinutes": "Every (minutes)",
+                "intervalHours": "Every (hours)",
+                "time": "At",
+                "weekday": "On",
+                "dayOfMonth": "On day",
+                "advanced": "Edit as cron expression"
               },
+              "frequency": {
+                "everyMinutes": "Every few minutes",
+                "everyHours": "Every few hours",
+                "daily": "Daily",
+                "weekly": "Weekly",
+                "monthly": "Monthly"
+              },
+              "timezoneHint": "Times use the server timezone ({timezone}).",
               "card": {
                 "content": "Trên Khoảng Thời Gian Cron {schedule}, Lần Chạy Tiếp Theo Là {timestamp} - Lần Chạy Cuối Là {lastTimestamp}."
               },
@@ -3937,6 +4056,25 @@
                 "content": "Khi Sao Lưu Đạt Tới Trạng Thái `{status}`."
               }
             },
+            "scheduleCompletion": {
+              "title": "Schedule Completion",
+              "form": {
+                "schedule": "Schedule",
+                "completionStatus": "Completion Status"
+              },
+              "card": {
+                "content": "When Schedule `{schedule}` completes with Status `{status}`."
+              }
+            },
+            "resourceUsage": {
+              "title": "Resource Usage",
+              "form": {
+                "forSeconds": "For (seconds)"
+              },
+              "card": {
+                "content": "When {metric} is {comparator} `{value}`."
+              }
+            },
             "consoleLine": {
               "title": "Dòng Bảng Điều Khiển",
               "card": {
@@ -3961,8 +4099,19 @@
               "title": "Không có Bước nào Được Cấu Hình",
               "description": "Lịch trình này chưa có bước nào. Thêm một số hành động để bắt đầu."
             },
+            "warning": {
+              "unclosedIf": "An \"If\" block is missing its \"End If\". All remaining steps run as part of the block.",
+              "orphanBranch": "There is an \"Else\", \"Else If\" or \"End If\" step without a matching \"If\" before it."
+            },
+            "groups": {
+              "server": "Server",
+              "files": "Files & Backups",
+              "startup": "Startup Settings",
+              "advanced": "Advanced Logic"
+            },
             "sleep": {
               "title": "Ngủ",
+              "description": "Wait for a set amount of time before continuing with the next action.",
               "form": {
                 "duration": "Thời lượng (miligiây)"
               },
@@ -3972,12 +4121,62 @@
             },
             "ensure": {
               "title": "Đảm Bảo",
+              "description": "Stop the schedule here unless a condition is true.",
               "renderer": {
                 "compact": "Đảm bảo một điều kiện khớp"
               }
             },
+            "if": {
+              "title": "If",
+              "description": "Run the following steps only when a condition is true, until Else/End If. A matching End If is added automatically.",
+              "renderer": {
+                "compact": "If a condition matches"
+              }
+            },
+            "elseIf": {
+              "title": "Else If",
+              "description": "Run the following steps when no earlier branch ran and a condition is true.",
+              "renderer": {
+                "compact": "Else if a condition matches"
+              }
+            },
+            "else": {
+              "title": "Else",
+              "description": "Run the following steps when no earlier branch of the If block ran.",
+              "renderer": {
+                "compact": "Otherwise"
+              }
+            },
+            "endIf": {
+              "title": "End If",
+              "description": "Close the current If block.",
+              "renderer": {
+                "compact": "End of the If block"
+              }
+            },
+            "exit": {
+              "title": "Exit",
+              "description": "Stop the schedule here, marking the run as successful or failed.",
+              "form": {
+                "successful": "Mark run as successful"
+              },
+              "renderer": {
+                "compact": "Exit the schedule ({successful})"
+              }
+            },
+            "waitForState": {
+              "title": "Wait for Server State",
+              "description": "Wait until the server reaches a power state.",
+              "form": {
+                "timeout": "Timeout (milliseconds)"
+              },
+              "renderer": {
+                "compact": "Wait {timeout} for server to be {state}"
+              }
+            },
             "format": {
               "title": "Định Dạng",
+              "description": "Build a text value from variables and store it in a variable.",
               "form": {
                 "formatString": "Chuỗi Định Dạng",
                 "formatStringDescription": "Chuỗi định dạng. Có thể bao gồm các biến bằng cách bọc chúng trong {wrapper}."
@@ -3988,6 +4187,7 @@
             },
             "matchRegex": {
               "title": "Khớp Regex",
+              "description": "Extract parts of a text value using a regular expression.",
               "form": {
                 "input": "Đầu Vào",
                 "regex": "Regex",
@@ -4000,6 +4200,7 @@
             },
             "waitForConsoleLine": {
               "title": "Chờ Dòng Bảng Điều Khiển",
+              "description": "Wait until the server console outputs a matching line.",
               "form": {
                 "timeout": "Thời gian chờ (miligiây)"
               },
@@ -4014,6 +4215,7 @@
             },
             "sendCommand": {
               "title": "Gửi Lệnh",
+              "description": "Send a command to the server console.",
               "renderer": {
                 "compact": "Chạy {command}",
                 "detail": {
@@ -4023,6 +4225,7 @@
             },
             "sendPower": {
               "title": "Gửi Tín Hiệu Nguồn Điện",
+              "description": "Start, restart, stop or kill the server.",
               "renderer": {
                 "compact": "Thực hiện {action}",
                 "detail": {
@@ -4032,19 +4235,23 @@
             },
             "createBackup": {
               "title": "Tạo Sao Lưu",
+              "description": "Create a backup of the server files.",
               "form": {
                 "backupName": "Tên Sao Lưu"
               },
               "renderer": {
                 "compact": "Tạo {name}",
+                "compactAuto": "Create a backup with an auto-generated name",
                 "detail": {
                   "backupName": "Tên Sao Lưu: {name}",
+                  "backupNameAuto": "Backup Name: Auto-generated",
                   "ignoredFiles": "Tệp Bị Bỏ Qua: {files}"
                 }
               }
             },
             "createDirectory": {
               "title": "Tạo Thư Mục",
+              "description": "Create a new folder in the server files.",
               "renderer": {
                 "compact": "Tạo {name} trong {root}",
                 "detail": {
@@ -4055,6 +4262,7 @@
             },
             "writeFile": {
               "title": "Ghi Tệp",
+              "description": "Write or append text to a file.",
               "form": {
                 "content": "Nội Dung",
                 "appendToFile": "Nối Vào Tệp"
@@ -4069,6 +4277,7 @@
             },
             "copyFile": {
               "title": "Sao Chép Tệp",
+              "description": "Copy a file to a new location.",
               "form": {
                 "sourceFile": "Tệp Nguồn"
               },
@@ -4082,6 +4291,7 @@
             },
             "deleteFiles": {
               "title": "Xóa Tệp",
+              "description": "Delete files or folders.",
               "form": {
                 "filesToDelete": "Tệp Để Xóa"
               },
@@ -4095,6 +4305,7 @@
             },
             "renameFiles": {
               "title": "Đổi Tên Tệp",
+              "description": "Rename or move files.",
               "form": {
                 "files": "Tệp",
                 "from": "từ",
@@ -4110,6 +4321,7 @@
             },
             "compressFiles": {
               "title": "Nén Tệp",
+              "description": "Compress files into an archive.",
               "form": {
                 "filesToCompress": "Tệp Để Nén"
               },
@@ -4125,6 +4337,7 @@
             },
             "decompressFile": {
               "title": "Giải Nén Tệp",
+              "description": "Extract an archive into a folder.",
               "form": {
                 "file": "Tệp"
               },
@@ -4138,6 +4351,7 @@
             },
             "updateStartupVariable": {
               "title": "Cập Nhật Biến Khởi Động",
+              "description": "Change the value of a startup variable.",
               "renderer": {
                 "compact": "Đặt {variable} thành {value}",
                 "detail": {
@@ -4148,6 +4362,7 @@
             },
             "updateStartupCommand": {
               "title": "Cập Nhật Lệnh Khởi Động",
+              "description": "Change the command used to start the server.",
               "renderer": {
                 "compact": "Đặt thành {command}",
                 "detail": {
@@ -4157,6 +4372,7 @@
             },
             "updateStartupDockerImage": {
               "title": "Cập Nhật Hình Ảnh Docker",
+              "description": "Change the Docker image the server runs in.",
               "renderer": {
                 "compact": "Đặt thành {image}",
                 "detail": {
@@ -4299,7 +4515,8 @@
               "content": "Bạn có thay đổi chưa lưu đối với các biến khởi động. Bạn có chắc muốn rời khỏi trang này không? Nếu bạn rời khỏi, các thay đổi sẽ bị mất."
             }
           },
-          "noVariables": "Không tìm thấy biến khởi động cho máy chủ này."
+          "noVariables": "Không tìm thấy biến khởi động cho máy chủ này.",
+          "predefinedStartupCommands": "Predefined Startup Commands"
         },
         "mounts": {
           "title": "Điểm Gắn",

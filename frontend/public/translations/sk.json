@@ -97,6 +97,7 @@
         "save": "Uložiť",
         "saveAndStay": "Uložiť a zostať",
         "edit": "Upraviť",
+        "duplicate": "Duplicate",
         "delete": "Odstrániť",
         "remove": "Odstrániť",
         "enable": "Povoliť",
@@ -147,6 +148,14 @@
       "input": {
         "search": "Hľadať..."
       },
+      "modal": {
+        "duplicate": {
+          "title": "Duplicate {resource}"
+        }
+      },
+      "toast": {
+        "duplicated": "{resource} duplicated."
+      },
       "tooltip": {
         "resetToDefault": "Obnoviť predvolené nastavenie",
         "edit": "Upraviť",
@@ -157,6 +166,7 @@
       },
       "form": {
         "name": "Názov",
+        "newName": "New Name",
         "description": "Popis",
         "author": "Autor",
         "type": "Typ",
@@ -253,6 +263,7 @@
           "size": "Veľkosť",
           "lastUsed": "Naposledy použité",
           "created": "Vytvorené",
+          "updated": "Updated",
           "actor": "Aktér",
           "event": "Udalosť",
           "ip": "IP",
@@ -339,6 +350,12 @@
           "stopped": "Zastavené",
           "restarted": "Reštartované",
           "killed": "Ukončené"
+        },
+        "compressionLevel": {
+          "bestSpeed": "Best Speed",
+          "goodSpeed": "Good Speed",
+          "goodCompression": "Good Compression",
+          "bestCompression": "Best Compression"
         }
       },
       "unit": {
@@ -419,7 +436,8 @@
       "container": {
         "alert": {
           "impersonating": "Momentálne zastupujete iného používateľa. Vaše akcie môžu ovplyvniť účet zastupovaného používateľa. Režim zastupovania ukončíte tlačidlom „Zastaviť zastupovanie“ vľavo dole."
-        }
+        },
+        "connectedTo": "Connected to {name}"
       },
       "sidebar": {
         "button": {
@@ -499,7 +517,10 @@
       "scheduleDynamicInput": {
         "none": "žiadne",
         "variable": "Premenná",
-        "enterVariable": "Zadajte názov premennej na vyhodnotenie."
+        "enterVariable": "Zadajte názov premennej na vyhodnotenie.",
+        "useVariable": "Use a variable instead of plain text",
+        "usePlainText": "Use plain text instead of a variable",
+        "optionalPlaceholder": "None (optional)"
       },
       "serverWebsocket": {
         "error": {
@@ -536,6 +557,7 @@
               },
               "copying": {
                 "completed": "Skopírované `{path}` do `{destination}` v {time}.",
+                "completedMany": "Copied `{path}` to `{destination}` ({files}) in {time}.",
                 "failed": "Nepodarilo sa skopírovať `{path}` do `{destination}`:\n{error}"
               },
               "copyingMany": {
@@ -1724,6 +1746,9 @@
                   "delete": {
                     "title": "Potvrdiť odstránenie oznámenia",
                     "content": "Naozaj chcete odstrániť **{title}**?"
+                  },
+                  "duplicate": {
+                    "content": "Are you sure you want to duplicate **{title}**?"
                   }
                 },
                 "form": {
@@ -1863,6 +1888,25 @@
         "users": {
           "title": "Používatelia",
           "resourceName": "Používateľ",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-user-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "User Found",
+                "username": "Username",
+                "email": "Email",
+                "role": "Role",
+                "viewUser": "View User"
+              },
+              "notFound": "No user found with that external ID."
+            }
+          },
           "tooltip": {
             "admin": "Admin",
             "twoFactorEnabled": "2FA povolené",
@@ -2052,10 +2096,12 @@
                   "apiPort": "API port"
                 },
                 "button": {
-                  "save": "Uložiť konfiguráciu"
+                  "save": "Uložiť konfiguráciu",
+                  "reveal": "Reveal Configuration"
                 },
                 "alert": {
-                  "couldNotReach": "Nepodarilo sa spojiť s uzlom: {error}"
+                  "couldNotReach": "Nepodarilo sa spojiť s uzlom: {error}",
+                  "tokenWarning": "The configuration below contains the node token. Reveal it only when needed."
                 },
                 "toast": {
                   "applied": "Konfigurácia bola úspešne použitá.",
@@ -2267,6 +2313,7 @@
                         "none": "Žiadne (zrušiť všetky alokácie, serveru nebudú automaticky priradené nové alokácie v cieľovom uzle)",
                         "randomPrimary": "Náhodne vybrať primárnu alokáciu (odstráni ďalšie alokácie)",
                         "randomAll": "Náhodne vybrať všetky alokácie (odporúča sa, aby ste sa vyhli problémom s nekompatibilitou s cieľovým uzlom)",
+                        "preservePorts": "Preserve port numbers (reuses the same port numbers on the destination node where available, falls back to random allocations otherwise)",
                         "eggConfigDeployment": "Priradiť alokácie podľa konfigurácie nasadenia eggu (funguje iba vtedy, ak má egg konfiguráciu nasadenia a cieľový uzol má kompatibilné alokácie)",
                         "eggConfigSelfAssignRange": "Automaticky priradiť nové alokácie podľa rozsahu portov eggu (funguje iba vtedy, ak má egg rozsah portov a cieľový uzol má kompatibilné alokácie)"
                       }
@@ -2315,6 +2362,25 @@
         "servers": {
           "title": "Servery",
           "resourceName": "Server",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-server-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "Server Found",
+                "name": "Name",
+                "owner": "Owner",
+                "node": "Node",
+                "viewServer": "View Server"
+              },
+              "notFound": "No server found with that external ID."
+            }
+          },
           "tabs": {
             "general": {
               "page": {
@@ -2362,6 +2428,7 @@
                   "timezonePlaceholder": "Európa/Amsterdam",
                   "startupCommandPlaceholder": "npm start",
                   "startupCommandCustom": "Vlastné",
+                  "predefinedStartupCommands": "Predefined Startup Commands",
                   "startOnCompletion": "Spustiť po dokončení",
                   "startOnCompletionDescription": "Spustí server po dokončení inštalácie.",
                   "skipInstaller": "Preskočiť inštalačný program",
@@ -2548,6 +2615,7 @@
                     "description": "Chystáte sa odstrániť **{name}**. Naozaj chcete pokračovať?",
                     "form": {
                       "force": "Chcete tento server odstrániť vynútene?",
+                      "forceWarning": "Force deletion skips the normal shutdown sequence. The server files on the node may not be fully cleaned up, leaving orphaned data behind.",
                       "deleteBackups": "Chcete odstrániť zálohy tohto servera?",
                       "confirmServerName": "Potvrdiť názov servera",
                       "confirmServerNamePlaceholder": "Názov servera"
@@ -2766,7 +2834,8 @@
                 "form": {
                   "order": "Poradie",
                   "eggs": "Eggy",
-                  "eggsPlaceholder": "Vyberte eggy"
+                  "eggsPlaceholder": "Vyberte eggy",
+                  "eggsEmpty": "No eggs are configured. Create a nest and egg before creating an egg configuration."
                 },
                 "enum": {
                   "deploymentType": {
@@ -2884,6 +2953,9 @@
                     "title": "Nainštalovať eggy z repozitára eggov",
                     "button": "Nainštalovať {eggs}"
                   }
+                },
+                "drawer": {
+                  "noReadme": "This egg does not have a README."
                 }
               }
             }
@@ -3072,7 +3144,8 @@
                 "alert": {
                   "ddupBak": "Ddup-Bak je softvér vo fáze technologickej ukážky a neodporúča sa na produkčné použitie. Ak tomu rozumiete, môžete pokračovať.",
                   "btrfs": "Btrfs vyžaduje na uzle dodatočné nastavenie. Ďalšie podrobnosti nájdete v [dokumentácii]({docsUrl}).",
-                  "zfs": "ZFS vyžaduje na uzle dodatočné nastavenie. Ďalšie podrobnosti nájdete v [dokumentácii]({docsUrl})."
+                  "zfs": "ZFS vyžaduje na uzle dodatočné nastavenie. Ďalšie podrobnosti nájdete v [dokumentácii]({docsUrl}).",
+                  "pbs": "The provided API token needs the following datastore ACLs: **DatastoreAudit** for usage and listing, **DatastoreBackup** for writing backups, and **DatastoreAdmin** (or equivalent prune/delete permissions) if backup deletion or pruning is enabled."
                 },
                 "form": {
                   "backupDisk": "Disk pre zálohy",
@@ -3090,6 +3163,7 @@
                   "title": "Nastavenia S3",
                   "form": {
                     "partSize": "Veľkosť časti",
+                    "compressionType": "Compression Type",
                     "pathStyle": "Používať URL vo formáte path-style"
                   }
                 },
@@ -3110,6 +3184,26 @@
                     "button": {
                       "add": "Pridať úlohu prune"
                     }
+                  }
+                },
+                "pbs": {
+                  "title": "Proxmox Backup Server Settings",
+                  "form": {
+                    "url": "Server URL",
+                    "datastore": "Datastore",
+                    "namespace": "Namespace",
+                    "tokenId": "Token ID",
+                    "tokenSecret": "Token Secret",
+                    "fingerprint": "TLS Certificate Fingerprint",
+                    "backupIdPrefix": "Backup ID Prefix"
+                  }
+                },
+                "kopia": {
+                  "title": "Kopia Settings",
+                  "form": {
+                    "url": "Kopia Server URL",
+                    "fingerprint": "TLS Certificate Fingerprint",
+                    "tags": "Backup Tags"
                   }
                 }
               }
@@ -3409,6 +3503,10 @@
             "columns": {
               "modified": "Upravené"
             }
+          },
+          "diskUsage": {
+            "title": "Disk Usage",
+            "details": "{used} of {total} used ({percentage}%)"
           },
           "button": {
             "new": "Nové",
@@ -3772,9 +3870,14 @@
             }
           },
           "button": {
+            "runNow": "Run Now",
+            "runNowWithConditions": "Run now (check conditions first)",
+            "runNowIgnoreConditions": "Run now (ignore conditions)",
             "addTrigger": "Pridať spúšťač",
             "addCondition": "Pridať podmienku",
             "addStep": "Pridať krok",
+            "addElseIf": "Add Else If",
+            "addElse": "Add Else",
             "createFirstStep": "Vytvoriť prvý krok",
             "addOutput": "Pridať výstup",
             "addFile": "Pridať súbor",
@@ -3784,6 +3887,7 @@
             "imported": "Plán bol importovaný.",
             "created": "Plán bol vytvorený.",
             "updated": "Plán bol aktualizovaný.",
+            "duplicated": "Schedule duplicated.",
             "deleted": "Plán bol odstránený.",
             "triggered": "Plán bol spustený.",
             "exported": "Plán bol exportovaný.",
@@ -3791,6 +3895,7 @@
             "step": {
               "created": "Krok plánu bol vytvorený.",
               "updated": "Krok plánu bol aktualizovaný.",
+              "duplicated": "Schedule step duplicated.",
               "deleted": "Krok plánu bol odstránený."
             }
           },
@@ -3800,11 +3905,20 @@
               "and": "A (všetko musí byť pravdivé)",
               "or": "ALEBO (aspoň jedno musí byť pravdivé)",
               "not": "NIE (nesmie byť pravdivé)",
+              "serverState": "Server State",
+              "uptime": "Uptime",
+              "resourceUsage": "Resource Usage",
+              "fileExists": "File Exists",
               "variableExists": "Premenná existuje",
               "variableContains": "Premenná obsahuje",
               "variableEquals": "Premenná sa rovná",
               "variableStartsWith": "Premenná sa začína na",
               "variableEndsWith": "Premenná sa končí na"
+            },
+            "scheduleResourceMetric": {
+              "cpu": "CPU Usage",
+              "memory": "Memory Usage",
+              "disk": "Disk Usage"
             },
             "scheduleComparator": {
               "smallerThan": "Menšie ako",
@@ -3821,6 +3935,9 @@
             "updateSchedule": {
               "title": "Aktualizovať plán"
             },
+            "duplicateSchedule": {
+              "title": "Duplicate Schedule"
+            },
             "deleteSchedule": {
               "title": "Potvrdiť odstránenie plánu",
               "content": "Naozaj chcete odstrániť {name} z tohto servera?"
@@ -3834,11 +3951,18 @@
             "deleteStep": {
               "title": "Potvrdiť odstránenie kroku plánu",
               "content": "Naozaj chcete odstrániť tento krok plánu?"
+            },
+            "unsavedChanges": {
+              "title": "Unsaved Changes",
+              "content": "You have unsaved changes to your schedule conditions. Are you sure you want to leave this page? If you leave, your changes will be lost."
             }
           },
           "view": {
             "badge": {
               "running": "Spustený"
+            },
+            "tooltip": {
+              "cannotRun": "Cannot run a disabled schedule"
             },
             "tabs": {
               "actions": "Akcie",
@@ -3875,6 +3999,7 @@
             "contains": "Obsahuje",
             "startsWith": "Začína sa na",
             "endsWith": "Končí sa na",
+            "metric": "Metric",
             "allMustBeTrue": "Všetky podmienky musia byť splnené:",
             "anyMustBeTrue": "Aspoň jedna podmienka musí byť splnená:",
             "mustNotBeTrue": "Podmienka nesmie byť splnená:"
@@ -3888,8 +4013,23 @@
             "cron": {
               "title": "Cron",
               "form": {
-                "cronSchedule": "Cron plán"
+                "cronSchedule": "Cron plán",
+                "frequency": "Runs",
+                "intervalMinutes": "Every (minutes)",
+                "intervalHours": "Every (hours)",
+                "time": "At",
+                "weekday": "On",
+                "dayOfMonth": "On day",
+                "advanced": "Edit as cron expression"
               },
+              "frequency": {
+                "everyMinutes": "Every few minutes",
+                "everyHours": "Every few hours",
+                "daily": "Daily",
+                "weekly": "Weekly",
+                "monthly": "Monthly"
+              },
+              "timezoneHint": "Times use the server timezone ({timezone}).",
               "card": {
                 "content": "Podľa cron plánu {schedule}. Ďalšie spustenie: {timestamp}; posledné spustenie: {lastTimestamp}."
               },
@@ -3916,6 +4056,25 @@
                 "content": "Keď záloha dosiahne stav `{status}`."
               }
             },
+            "scheduleCompletion": {
+              "title": "Schedule Completion",
+              "form": {
+                "schedule": "Schedule",
+                "completionStatus": "Completion Status"
+              },
+              "card": {
+                "content": "When Schedule `{schedule}` completes with Status `{status}`."
+              }
+            },
+            "resourceUsage": {
+              "title": "Resource Usage",
+              "form": {
+                "forSeconds": "For (seconds)"
+              },
+              "card": {
+                "content": "When {metric} is {comparator} `{value}`."
+              }
+            },
             "consoleLine": {
               "title": "Riadok konzoly",
               "card": {
@@ -3940,8 +4099,19 @@
               "title": "Nie sú nakonfigurované žiadne kroky",
               "description": "Tento plán zatiaľ neobsahuje žiadne kroky. Ak chcete začať, pridajte niekoľko akcií."
             },
+            "warning": {
+              "unclosedIf": "An \"If\" block is missing its \"End If\". All remaining steps run as part of the block.",
+              "orphanBranch": "There is an \"Else\", \"Else If\" or \"End If\" step without a matching \"If\" before it."
+            },
+            "groups": {
+              "server": "Server",
+              "files": "Files & Backups",
+              "startup": "Startup Settings",
+              "advanced": "Advanced Logic"
+            },
             "sleep": {
               "title": "Čakanie",
+              "description": "Wait for a set amount of time before continuing with the next action.",
               "form": {
                 "duration": "Trvanie (milisekundy)"
               },
@@ -3951,12 +4121,62 @@
             },
             "ensure": {
               "title": "Overiť",
+              "description": "Stop the schedule here unless a condition is true.",
               "renderer": {
                 "compact": "Overiť, že podmienka je splnená"
               }
             },
+            "if": {
+              "title": "If",
+              "description": "Run the following steps only when a condition is true, until Else/End If. A matching End If is added automatically.",
+              "renderer": {
+                "compact": "If a condition matches"
+              }
+            },
+            "elseIf": {
+              "title": "Else If",
+              "description": "Run the following steps when no earlier branch ran and a condition is true.",
+              "renderer": {
+                "compact": "Else if a condition matches"
+              }
+            },
+            "else": {
+              "title": "Else",
+              "description": "Run the following steps when no earlier branch of the If block ran.",
+              "renderer": {
+                "compact": "Otherwise"
+              }
+            },
+            "endIf": {
+              "title": "End If",
+              "description": "Close the current If block.",
+              "renderer": {
+                "compact": "End of the If block"
+              }
+            },
+            "exit": {
+              "title": "Exit",
+              "description": "Stop the schedule here, marking the run as successful or failed.",
+              "form": {
+                "successful": "Mark run as successful"
+              },
+              "renderer": {
+                "compact": "Exit the schedule ({successful})"
+              }
+            },
+            "waitForState": {
+              "title": "Wait for Server State",
+              "description": "Wait until the server reaches a power state.",
+              "form": {
+                "timeout": "Timeout (milliseconds)"
+              },
+              "renderer": {
+                "compact": "Wait {timeout} for server to be {state}"
+              }
+            },
             "format": {
               "title": "Formátovať",
+              "description": "Build a text value from variables and store it in a variable.",
               "form": {
                 "formatString": "Formátovací reťazec",
                 "formatStringDescription": "Formátovací reťazec. Premenné možno vložiť tak, že ich uzavriete do {wrapper}."
@@ -3967,6 +4187,7 @@
             },
             "matchRegex": {
               "title": "Zhoda s regulárnym výrazom",
+              "description": "Extract parts of a text value using a regular expression.",
               "form": {
                 "input": "Vstup",
                 "regex": "Regulárny výraz",
@@ -3979,6 +4200,7 @@
             },
             "waitForConsoleLine": {
               "title": "Počkať na riadok konzoly",
+              "description": "Wait until the server console outputs a matching line.",
               "form": {
                 "timeout": "Časový limit (milisekundy)"
               },
@@ -3993,6 +4215,7 @@
             },
             "sendCommand": {
               "title": "Odoslať príkaz",
+              "description": "Send a command to the server console.",
               "renderer": {
                 "compact": "Spustiť {command}",
                 "detail": {
@@ -4002,6 +4225,7 @@
             },
             "sendPower": {
               "title": "Odoslať signál napájania",
+              "description": "Start, restart, stop or kill the server.",
               "renderer": {
                 "compact": "Vykonať {action}",
                 "detail": {
@@ -4011,19 +4235,23 @@
             },
             "createBackup": {
               "title": "Vytvoriť zálohu",
+              "description": "Create a backup of the server files.",
               "form": {
                 "backupName": "Názov zálohy"
               },
               "renderer": {
                 "compact": "Vytvoriť {name}",
+                "compactAuto": "Create a backup with an auto-generated name",
                 "detail": {
                   "backupName": "Názov zálohy: {name}",
+                  "backupNameAuto": "Backup Name: Auto-generated",
                   "ignoredFiles": "Ignorované súbory: {files}"
                 }
               }
             },
             "createDirectory": {
               "title": "Vytvoriť adresár",
+              "description": "Create a new folder in the server files.",
               "renderer": {
                 "compact": "Vytvoriť {name} v {root}",
                 "detail": {
@@ -4034,6 +4262,7 @@
             },
             "writeFile": {
               "title": "Zapísať súbor",
+              "description": "Write or append text to a file.",
               "form": {
                 "content": "Obsah",
                 "appendToFile": "Pripojiť k súboru"
@@ -4048,6 +4277,7 @@
             },
             "copyFile": {
               "title": "Kopírovať súbor",
+              "description": "Copy a file to a new location.",
               "form": {
                 "sourceFile": "Zdrojový súbor"
               },
@@ -4061,6 +4291,7 @@
             },
             "deleteFiles": {
               "title": "Odstrániť súbory",
+              "description": "Delete files or folders.",
               "form": {
                 "filesToDelete": "Súbory na odstránenie"
               },
@@ -4074,6 +4305,7 @@
             },
             "renameFiles": {
               "title": "Premenovať súbory",
+              "description": "Rename or move files.",
               "form": {
                 "files": "Súbory",
                 "from": "od",
@@ -4089,6 +4321,7 @@
             },
             "compressFiles": {
               "title": "Komprimovať súbory",
+              "description": "Compress files into an archive.",
               "form": {
                 "filesToCompress": "Súbory na kompresiu"
               },
@@ -4104,6 +4337,7 @@
             },
             "decompressFile": {
               "title": "Dekomprimovať súbor",
+              "description": "Extract an archive into a folder.",
               "form": {
                 "file": "Súbor"
               },
@@ -4117,6 +4351,7 @@
             },
             "updateStartupVariable": {
               "title": "Aktualizovať spúšťaciu premennú",
+              "description": "Change the value of a startup variable.",
               "renderer": {
                 "compact": "Nastaviť {variable} na {value}",
                 "detail": {
@@ -4127,6 +4362,7 @@
             },
             "updateStartupCommand": {
               "title": "Aktualizovať príkaz na spustenie",
+              "description": "Change the command used to start the server.",
               "renderer": {
                 "compact": "Nastaviť na {command}",
                 "detail": {
@@ -4136,6 +4372,7 @@
             },
             "updateStartupDockerImage": {
               "title": "Aktualizovať obraz Docker",
+              "description": "Change the Docker image the server runs in.",
               "renderer": {
                 "compact": "Nastaviť na {image}",
                 "detail": {
@@ -4278,7 +4515,8 @@
               "content": "Máte neuložené zmeny spúšťacích premenných. Naozaj chcete opustiť túto stránku? Ak odídete, vaše zmeny sa stratia."
             }
           },
-          "noVariables": "Pre tento server sa nenašli žiadne spúšťacie premenné."
+          "noVariables": "Pre tento server sa nenašli žiadne spúšťacie premenné.",
+          "predefinedStartupCommands": "Predefined Startup Commands"
         },
         "mounts": {
           "title": "Mounty",

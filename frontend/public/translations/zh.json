@@ -97,6 +97,7 @@
         "save": "儲存",
         "saveAndStay": "儲存並停留",
         "edit": "編輯",
+        "duplicate": "Duplicate",
         "delete": "刪除",
         "remove": "移除",
         "enable": "啟用",
@@ -147,6 +148,14 @@
       "input": {
         "search": "搜尋..."
       },
+      "modal": {
+        "duplicate": {
+          "title": "Duplicate {resource}"
+        }
+      },
+      "toast": {
+        "duplicated": "{resource} duplicated."
+      },
       "tooltip": {
         "resetToDefault": "重設為預設值",
         "edit": "編輯",
@@ -157,6 +166,7 @@
       },
       "form": {
         "name": "名稱",
+        "newName": "New Name",
         "description": "描述",
         "author": "作者",
         "type": "類型",
@@ -253,6 +263,7 @@
           "size": "大小",
           "lastUsed": "上次使用",
           "created": "已建立",
+          "updated": "Updated",
           "actor": "操作者",
           "event": "事件",
           "ip": "IP",
@@ -339,6 +350,12 @@
           "stopped": "已停止",
           "restarted": "已重新啟動",
           "killed": "已強制終止"
+        },
+        "compressionLevel": {
+          "bestSpeed": "Best Speed",
+          "goodSpeed": "Good Speed",
+          "goodCompression": "Good Compression",
+          "bestCompression": "Best Compression"
         }
       },
       "unit": {
@@ -419,7 +436,8 @@
       "container": {
         "alert": {
           "impersonating": "你目前正在模擬某位使用者的身分。請注意，你的操作可能會影響被模擬使用者的帳戶。若要離開模擬身分模式，請點選左下角的「停止模擬身分」按鈕。"
-        }
+        },
+        "connectedTo": "Connected to {name}"
       },
       "sidebar": {
         "button": {
@@ -499,7 +517,10 @@
       "scheduleDynamicInput": {
         "none": "無",
         "variable": "變數",
-        "enterVariable": "請輸入要評估的變數名稱。"
+        "enterVariable": "請輸入要評估的變數名稱。",
+        "useVariable": "Use a variable instead of plain text",
+        "usePlainText": "Use plain text instead of a variable",
+        "optionalPlaceholder": "None (optional)"
       },
       "serverWebsocket": {
         "error": {
@@ -536,6 +557,7 @@
               },
               "copying": {
                 "completed": "已在 {time} 內將 `{path}` 複製到 `{destination}`。",
+                "completedMany": "Copied `{path}` to `{destination}` ({files}) in {time}.",
                 "failed": "無法將 `{path}` 複製到 `{destination}`：\n{error}"
               },
               "copyingMany": {
@@ -1724,6 +1746,9 @@
                   "delete": {
                     "title": "確認刪除公告",
                     "content": "你確定要刪除 **{title}** 嗎？"
+                  },
+                  "duplicate": {
+                    "content": "Are you sure you want to duplicate **{title}**?"
                   }
                 },
                 "form": {
@@ -1863,6 +1888,25 @@
         "users": {
           "title": "使用者",
           "resourceName": "使用者",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-user-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "User Found",
+                "username": "Username",
+                "email": "Email",
+                "role": "Role",
+                "viewUser": "View User"
+              },
+              "notFound": "No user found with that external ID."
+            }
+          },
           "tooltip": {
             "admin": "管理員",
             "twoFactorEnabled": "2FA 已啟用",
@@ -2052,10 +2096,12 @@
                   "apiPort": "API 連接埠"
                 },
                 "button": {
-                  "save": "儲存設定"
+                  "save": "儲存設定",
+                  "reveal": "Reveal Configuration"
                 },
                 "alert": {
-                  "couldNotReach": "無法連線到節點：{error}"
+                  "couldNotReach": "無法連線到節點：{error}",
+                  "tokenWarning": "The configuration below contains the node token. Reveal it only when needed."
                 },
                 "toast": {
                   "applied": "設定已成功套用。",
@@ -2267,6 +2313,7 @@
                         "none": "無（捨棄所有分配，伺服器不會在目標節點自動獲得新分配）",
                         "randomPrimary": "隨機化主要分配（移除額外分配）",
                         "randomAll": "隨機化所有分配（建議使用以避免與目標節點的相容性問題）",
+                        "preservePorts": "Preserve port numbers (reuses the same port numbers on the destination node where available, falls back to random allocations otherwise)",
                         "eggConfigDeployment": "根據 Egg 部署設定分配（僅在 Egg 有部署設定且目標節點有相容分配時有效）",
                         "eggConfigSelfAssignRange": "根據 Egg 連接埠範圍自行分配新分配（僅在 Egg 有連接埠範圍且目標節點有相容分配時有效）"
                       }
@@ -2315,6 +2362,25 @@
         "servers": {
           "title": "伺服器",
           "resourceName": "伺服器",
+          "externalIdLookup": {
+            "button": "Find by External ID",
+            "modal": {
+              "title": "Look Up by External ID",
+              "form": {
+                "externalId": "External ID",
+                "externalIdPlaceholder": "e.g. my-server-001",
+                "search": "Search"
+              },
+              "result": {
+                "title": "Server Found",
+                "name": "Name",
+                "owner": "Owner",
+                "node": "Node",
+                "viewServer": "View Server"
+              },
+              "notFound": "No server found with that external ID."
+            }
+          },
           "tabs": {
             "general": {
               "page": {
@@ -2362,6 +2428,7 @@
                   "timezonePlaceholder": "Europe/Amsterdam",
                   "startupCommandPlaceholder": "npm start",
                   "startupCommandCustom": "自訂",
+                  "predefinedStartupCommands": "Predefined Startup Commands",
                   "startOnCompletion": "完成後啟動",
                   "startOnCompletionDescription": "安裝完成後啟動伺服器。",
                   "skipInstaller": "略過安裝程式",
@@ -2548,6 +2615,7 @@
                     "description": "你即將刪除 **{name}**。你確定嗎？",
                     "form": {
                       "force": "你要強制刪除此伺服器嗎？",
+                      "forceWarning": "Force deletion skips the normal shutdown sequence. The server files on the node may not be fully cleaned up, leaving orphaned data behind.",
                       "deleteBackups": "你要刪除此伺服器的備份嗎？",
                       "confirmServerName": "確認伺服器名稱",
                       "confirmServerNamePlaceholder": "伺服器名稱"
@@ -2766,7 +2834,8 @@
                 "form": {
                   "order": "順序",
                   "eggs": "Egg",
-                  "eggsPlaceholder": "選取 Egg"
+                  "eggsPlaceholder": "選取 Egg",
+                  "eggsEmpty": "No eggs are configured. Create a nest and egg before creating an egg configuration."
                 },
                 "enum": {
                   "deploymentType": {
@@ -2884,6 +2953,9 @@
                     "title": "安裝 Egg 儲存庫 Egg",
                     "button": "安裝 {eggs}"
                   }
+                },
+                "drawer": {
+                  "noReadme": "This egg does not have a README."
                 }
               }
             }
@@ -3091,6 +3163,7 @@
                   "title": "S3 設定",
                   "form": {
                     "partSize": "分段大小",
+                    "compressionType": "Compression Type",
                     "pathStyle": "使用路徑樣式 URL"
                   }
                 },
@@ -3430,6 +3503,10 @@
             "columns": {
               "modified": "已修改"
             }
+          },
+          "diskUsage": {
+            "title": "Disk Usage",
+            "details": "{used} of {total} used ({percentage}%)"
           },
           "button": {
             "new": "新增",
@@ -3793,9 +3870,14 @@
             }
           },
           "button": {
+            "runNow": "Run Now",
+            "runNowWithConditions": "Run now (check conditions first)",
+            "runNowIgnoreConditions": "Run now (ignore conditions)",
             "addTrigger": "新增觸發器",
             "addCondition": "新增條件",
             "addStep": "新增步驟",
+            "addElseIf": "Add Else If",
+            "addElse": "Add Else",
             "createFirstStep": "建立第一個步驟",
             "addOutput": "新增輸出",
             "addFile": "新增檔案",
@@ -3805,6 +3887,7 @@
             "imported": "排程已匯入。",
             "created": "排程已建立。",
             "updated": "排程已更新。",
+            "duplicated": "Schedule duplicated.",
             "deleted": "排程已刪除。",
             "triggered": "排程已觸發。",
             "exported": "排程已匯出。",
@@ -3812,6 +3895,7 @@
             "step": {
               "created": "排程步驟已建立。",
               "updated": "排程步驟已更新。",
+              "duplicated": "Schedule step duplicated.",
               "deleted": "排程步驟已刪除。"
             }
           },
@@ -3821,11 +3905,20 @@
               "and": "AND（全部都必須為真）",
               "or": "OR（任一為真即可）",
               "not": "NOT（不得為真）",
+              "serverState": "Server State",
+              "uptime": "Uptime",
+              "resourceUsage": "Resource Usage",
+              "fileExists": "File Exists",
               "variableExists": "變數存在",
               "variableContains": "變數包含",
               "variableEquals": "變數等於",
               "variableStartsWith": "變數開頭為",
               "variableEndsWith": "變數結尾為"
+            },
+            "scheduleResourceMetric": {
+              "cpu": "CPU Usage",
+              "memory": "Memory Usage",
+              "disk": "Disk Usage"
             },
             "scheduleComparator": {
               "smallerThan": "小於",
@@ -3842,6 +3935,9 @@
             "updateSchedule": {
               "title": "更新排程"
             },
+            "duplicateSchedule": {
+              "title": "Duplicate Schedule"
+            },
             "deleteSchedule": {
               "title": "確認刪除排程",
               "content": "你確定要從此伺服器刪除 {name} 嗎？"
@@ -3855,11 +3951,18 @@
             "deleteStep": {
               "title": "確認刪除排程步驟",
               "content": "你確定要刪除此排程步驟嗎？"
+            },
+            "unsavedChanges": {
+              "title": "Unsaved Changes",
+              "content": "You have unsaved changes to your schedule conditions. Are you sure you want to leave this page? If you leave, your changes will be lost."
             }
           },
           "view": {
             "badge": {
               "running": "執行中"
+            },
+            "tooltip": {
+              "cannotRun": "Cannot run a disabled schedule"
             },
             "tabs": {
               "actions": "動作",
@@ -3896,6 +3999,7 @@
             "contains": "包含",
             "startsWith": "開頭為",
             "endsWith": "結尾為",
+            "metric": "Metric",
             "allMustBeTrue": "所有條件都必須為真：",
             "anyMustBeTrue": "任一條件必須為真：",
             "mustNotBeTrue": "條件不得為真："
@@ -3909,8 +4013,23 @@
             "cron": {
               "title": "Cron",
               "form": {
-                "cronSchedule": "Cron 排程"
+                "cronSchedule": "Cron 排程",
+                "frequency": "Runs",
+                "intervalMinutes": "Every (minutes)",
+                "intervalHours": "Every (hours)",
+                "time": "At",
+                "weekday": "On",
+                "dayOfMonth": "On day",
+                "advanced": "Edit as cron expression"
               },
+              "frequency": {
+                "everyMinutes": "Every few minutes",
+                "everyHours": "Every few hours",
+                "daily": "Daily",
+                "weekly": "Weekly",
+                "monthly": "Monthly"
+              },
+              "timezoneHint": "Times use the server timezone ({timezone}).",
               "card": {
                 "content": "在 Cron 間隔 {schedule} 執行，下次執行為 {timestamp}，上次執行為 {lastTimestamp}。"
               },
@@ -3937,6 +4056,25 @@
                 "content": "當備份達到狀態 `{status}` 時。"
               }
             },
+            "scheduleCompletion": {
+              "title": "Schedule Completion",
+              "form": {
+                "schedule": "Schedule",
+                "completionStatus": "Completion Status"
+              },
+              "card": {
+                "content": "When Schedule `{schedule}` completes with Status `{status}`."
+              }
+            },
+            "resourceUsage": {
+              "title": "Resource Usage",
+              "form": {
+                "forSeconds": "For (seconds)"
+              },
+              "card": {
+                "content": "When {metric} is {comparator} `{value}`."
+              }
+            },
             "consoleLine": {
               "title": "主控台行",
               "card": {
@@ -3961,8 +4099,19 @@
               "title": "未設定步驟",
               "description": "此排程尚未有任何步驟。新增一些動作即可開始。"
             },
+            "warning": {
+              "unclosedIf": "An \"If\" block is missing its \"End If\". All remaining steps run as part of the block.",
+              "orphanBranch": "There is an \"Else\", \"Else If\" or \"End If\" step without a matching \"If\" before it."
+            },
+            "groups": {
+              "server": "Server",
+              "files": "Files & Backups",
+              "startup": "Startup Settings",
+              "advanced": "Advanced Logic"
+            },
             "sleep": {
               "title": "等待",
+              "description": "Wait for a set amount of time before continuing with the next action.",
               "form": {
                 "duration": "持續時間（毫秒）"
               },
@@ -3972,12 +4121,62 @@
             },
             "ensure": {
               "title": "確保",
+              "description": "Stop the schedule here unless a condition is true.",
               "renderer": {
                 "compact": "確保符合某個條件"
               }
             },
+            "if": {
+              "title": "If",
+              "description": "Run the following steps only when a condition is true, until Else/End If. A matching End If is added automatically.",
+              "renderer": {
+                "compact": "If a condition matches"
+              }
+            },
+            "elseIf": {
+              "title": "Else If",
+              "description": "Run the following steps when no earlier branch ran and a condition is true.",
+              "renderer": {
+                "compact": "Else if a condition matches"
+              }
+            },
+            "else": {
+              "title": "Else",
+              "description": "Run the following steps when no earlier branch of the If block ran.",
+              "renderer": {
+                "compact": "Otherwise"
+              }
+            },
+            "endIf": {
+              "title": "End If",
+              "description": "Close the current If block.",
+              "renderer": {
+                "compact": "End of the If block"
+              }
+            },
+            "exit": {
+              "title": "Exit",
+              "description": "Stop the schedule here, marking the run as successful or failed.",
+              "form": {
+                "successful": "Mark run as successful"
+              },
+              "renderer": {
+                "compact": "Exit the schedule ({successful})"
+              }
+            },
+            "waitForState": {
+              "title": "Wait for Server State",
+              "description": "Wait until the server reaches a power state.",
+              "form": {
+                "timeout": "Timeout (milliseconds)"
+              },
+              "renderer": {
+                "compact": "Wait {timeout} for server to be {state}"
+              }
+            },
             "format": {
               "title": "格式化",
+              "description": "Build a text value from variables and store it in a variable.",
               "form": {
                 "formatString": "格式字串",
                 "formatStringDescription": "格式字符串。可以通过将变量包装在 {wrapper} 中来包含它们。"
@@ -3988,6 +4187,7 @@
             },
             "matchRegex": {
               "title": "比對 Regex",
+              "description": "Extract parts of a text value using a regular expression.",
               "form": {
                 "input": "輸入",
                 "regex": "Regex",
@@ -4000,6 +4200,7 @@
             },
             "waitForConsoleLine": {
               "title": "等待主控台行",
+              "description": "Wait until the server console outputs a matching line.",
               "form": {
                 "timeout": "逾時（毫秒）"
               },
@@ -4014,6 +4215,7 @@
             },
             "sendCommand": {
               "title": "傳送指令",
+              "description": "Send a command to the server console.",
               "renderer": {
                 "compact": "執行 {command}",
                 "detail": {
@@ -4023,6 +4225,7 @@
             },
             "sendPower": {
               "title": "傳送電源訊號",
+              "description": "Start, restart, stop or kill the server.",
               "renderer": {
                 "compact": "執行 {action}",
                 "detail": {
@@ -4032,19 +4235,23 @@
             },
             "createBackup": {
               "title": "建立備份",
+              "description": "Create a backup of the server files.",
               "form": {
                 "backupName": "備份名稱"
               },
               "renderer": {
                 "compact": "建立 {name}",
+                "compactAuto": "Create a backup with an auto-generated name",
                 "detail": {
                   "backupName": "備份名稱：{name}",
+                  "backupNameAuto": "Backup Name: Auto-generated",
                   "ignoredFiles": "忽略的檔案：{files}"
                 }
               }
             },
             "createDirectory": {
               "title": "建立目錄",
+              "description": "Create a new folder in the server files.",
               "renderer": {
                 "compact": "在 {root} 建立 {name}",
                 "detail": {
@@ -4055,6 +4262,7 @@
             },
             "writeFile": {
               "title": "寫入檔案",
+              "description": "Write or append text to a file.",
               "form": {
                 "content": "內容",
                 "appendToFile": "附加到檔案"
@@ -4069,6 +4277,7 @@
             },
             "copyFile": {
               "title": "複製檔案",
+              "description": "Copy a file to a new location.",
               "form": {
                 "sourceFile": "來源檔案"
               },
@@ -4082,6 +4291,7 @@
             },
             "deleteFiles": {
               "title": "刪除檔案",
+              "description": "Delete files or folders.",
               "form": {
                 "filesToDelete": "要刪除的檔案"
               },
@@ -4095,6 +4305,7 @@
             },
             "renameFiles": {
               "title": "重新命名檔案",
+              "description": "Rename or move files.",
               "form": {
                 "files": "檔案",
                 "from": "從",
@@ -4110,6 +4321,7 @@
             },
             "compressFiles": {
               "title": "壓縮檔案",
+              "description": "Compress files into an archive.",
               "form": {
                 "filesToCompress": "要壓縮的檔案"
               },
@@ -4125,6 +4337,7 @@
             },
             "decompressFile": {
               "title": "解壓縮檔案",
+              "description": "Extract an archive into a folder.",
               "form": {
                 "file": "檔案"
               },
@@ -4138,6 +4351,7 @@
             },
             "updateStartupVariable": {
               "title": "更新啟動變數",
+              "description": "Change the value of a startup variable.",
               "renderer": {
                 "compact": "將 {variable} 設為 {value}",
                 "detail": {
@@ -4148,6 +4362,7 @@
             },
             "updateStartupCommand": {
               "title": "更新啟動指令",
+              "description": "Change the command used to start the server.",
               "renderer": {
                 "compact": "設為 {command}",
                 "detail": {
@@ -4157,6 +4372,7 @@
             },
             "updateStartupDockerImage": {
               "title": "更新 Docker 映像檔",
+              "description": "Change the Docker image the server runs in.",
               "renderer": {
                 "compact": "設為 {image}",
                 "detail": {
@@ -4299,7 +4515,8 @@
               "content": "你的啟動變數有未儲存的變更。你確定要離開此頁面嗎？若離開，變更將會遺失。"
             }
           },
-          "noVariables": "找不到此伺服器的啟動變數。"
+          "noVariables": "找不到此伺服器的啟動變數。",
+          "predefinedStartupCommands": "Predefined Startup Commands"
         },
         "mounts": {
           "title": "掛載",
