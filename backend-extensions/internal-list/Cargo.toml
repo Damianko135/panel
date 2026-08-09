@@ -6,3 +6,4 @@ edition = { workspace = true }
 [dependencies]
 shared = { workspace = true }
 semver = { workspace = true }
+gg_arix_theme = { path = "../gg_arix_theme" }
